@@ -404,6 +404,23 @@ export const GUIAS_DE_TALLAS: { slugs: string[]; guia: GuiaDeModelo }[] = [
       nota: `${APROX} El calce del palazzo es holgado y la tela es algodón rib stretch.`,
     },
   },
+  {
+    // De la guía que pasó la dueña el 29 nov 2026 (foto rosa "GUÍA DE
+    // TALLAS palazzo baggy").
+    slugs: ["palazzo-jean-baggy"],
+    guia: {
+      prendas: [
+        {
+          medidas: tabla(["M", "L", "XL", "XXL", "XXXL"], {
+            cintura: ["75-87", "85-98", "95-108", "105-118", "110-120"],
+            cadera: [116, 122, 128, 136, 142],
+            largo: [104, 106, 108, 109, 109.5],
+          }),
+        },
+      ],
+      nota: "Medidas aproximadas de la prenda, en rangos de centímetros. El calce del palazzo es holgado.",
+    },
+  },
 
   // ---- Shorts -------------------------------------------------------
   {
