@@ -216,9 +216,12 @@ export function vitrina(
   producto: Product,
   reglas: DiscountRule[],
   ahora: Date = new Date()
-): { precio: number; pct?: number } {
+): { precio: number; pct?: number; especial?: boolean } {
   let mejor = producto.price;
   let pct: number | undefined;
+  // La regla que gana es un precio final ("blazers a S/ 99"): la cinta
+  // no anuncia un %, anuncia el precio especial.
+  let especial = false;
 
   for (const regla of reglas) {
     if (!vigente(regla, ahora)) continue;
@@ -234,6 +237,7 @@ export function vitrina(
       if (candidato < mejor) {
         mejor = candidato;
         pct = tramo.kind === "percent" ? tramo.value : undefined;
+        especial = tramo.kind === "precio_fijo";
       }
       continue;
     }
@@ -242,13 +246,15 @@ export function vitrina(
     if (candidato < mejor) {
       mejor = candidato;
       pct = regla.kind === "percent" ? regla.value : undefined;
+      especial = regla.kind === "precio_fijo";
     }
   }
 
   const precio = redondear(mejor);
   // Si el redondeo dejó el precio igual (1 sol al 50% sigue en 1), no
   // hay descuento que anunciar.
-  return precio < producto.price ? { precio, pct } : { precio };
+  if (precio >= producto.price) return { precio };
+  return { precio, pct, ...(especial ? { especial: true } : {}) };
 }
 
 // ---- Descuentos de carrito ------------------------------------------

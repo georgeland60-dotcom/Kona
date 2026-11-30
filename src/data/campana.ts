@@ -23,8 +23,10 @@ export type GrupoOrden = { slugs?: string[]; categorias?: string[] };
 
 export type Campana = {
   nombre: string;
-  // Lo que dice la cinta de cada producto: "50% OFF ♡ Black Friday".
+  // Lo que dice la cinta de cada producto: "50% OFF ♡ Cyber Week".
   lema: string;
+  // Color de esa cinta: el de la cinta del arte de la campaña.
+  colorCinta: string;
   // Qué sale primero en la tienda mientras dura, grupo por grupo. Lo que
   // no esté en ningún grupo va después, en su orden de siempre.
   orden: GrupoOrden[];
@@ -49,25 +51,32 @@ function esDirecto(r: DiscountRule): boolean {
   return (r.tipo ?? "simple") === "simple" && r.kind === "percent";
 }
 
+// Un precio final ("blazers a S/ 99") sobre una parte de la tienda.
+function esPrecioEspecial(r: DiscountRule): boolean {
+  return (r.tipo ?? "simple") === "simple" && r.kind === "precio_fijo" && !esDeTodaLaTienda(r);
+}
+
+// Historial: Black Friday 2026 (27-29 nov) fue 50% en toda la web y 35%
+// en blazers y ropa de baño entera, con cinta azul (#31385f).
 export const campana: Campana | null = {
-  nombre: "Black Friday 2026",
-  lema: "Black Friday",
-  // Lo que pidió la dueña: primero lo que sale en las fotos del banner,
-  // luego los blazers, luego la ropa de baño entera, y después todo lo
-  // demás. Los slugs que todavía no existen (el blazer, mientras no se
-  // cree) simplemente no ordenan nada.
+  nombre: "Cyber Week 2026",
+  lema: "Cyber Week",
+  // El magenta de la cinta del arte (muestreado de la imagen).
+  colorCinta: "#ae005f",
+  // Primero lo que sale en las fotos del banner, luego los blazers y la
+  // ropa de baño entera (los dos "special price"), y después todo lo demás.
   orden: [
     {
       slugs: [
-        "blazer-verde-menta", // foto 1
-        "cardigan-joy-verde", // foto 2, arriba
-        "shorts-holiday-marron", // foto 2, abajo (Shorts Holiday Moca)
-        "ropa-de-bano-bali-azul", // foto 3
+        "vestido-flowers-celeste", // foto 1: vestido celeste de flores
+        "set-majo-celeste", // foto 2: el set celeste de rib
+        "blazer-celeste", // foto 3
       ],
     },
     { categorias: ["blazers"] },
     {
       slugs: [
+        "ropa-de-bano-bali-azul",
         "ropa-de-bano-bali-negra",
         "ropa-de-bano-bali-verde",
         "ropa-de-bano-bali-roja",
@@ -75,24 +84,24 @@ export const campana: Campana | null = {
     },
   ],
   escritorio: {
-    src: "/campanas/black-friday-escritorio-v2.webp",
+    src: "/campanas/cyber-week-escritorio.webp",
     ancho: 1920,
     alto: 940,
   },
   celular: {
-    src: "/campanas/black-friday-celular-v2.webp",
+    src: "/campanas/cyber-week-celular.webp",
     ancho: 1080,
     alto: 1350,
   },
   alt:
-    "Black Friday en Kona: 50% de descuento en toda la web, " +
-    "y 35% en blazers y ropa de baño entera. Comprar ahora.",
+    "Cyber Week en Kona: hasta 50% de descuento en toda la web, " +
+    "blazers a S/ 99 y ropa de baño entera a S/ 199. Comprar ahora.",
   href: "/tienda",
-  // El banner promete las dos cosas, así que exige las dos: un 50% para
-  // toda la tienda y un 35% para lo que va aparte.
+  // El arte promete el 50% en toda la web y los precios especiales, así
+  // que exige las dos cosas. En cuanto las reglas vencen, se apaga solo.
   vigente: (reglas) =>
     reglas.some((r) => esDirecto(r) && esDeTodaLaTienda(r) && r.value >= 50) &&
-    reglas.some((r) => esDirecto(r) && !esDeTodaLaTienda(r) && r.value >= 35),
+    reglas.some(esPrecioEspecial),
 };
 
 // Ordena una lista según la campaña: estable (dentro de un grupo de

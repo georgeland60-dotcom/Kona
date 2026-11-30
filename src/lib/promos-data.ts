@@ -204,6 +204,7 @@ export type Priced = {
   oldPrice?: number; // precio anterior tachado (si hay descuento)
   discounted: boolean;
   pct?: number; // el % que anuncia la regla (ver vitrina en promo-engine)
+  especial?: boolean; // la regla que gana es un precio final
 };
 
 // Calcula el precio que se MUESTRA de un producto.
@@ -215,10 +216,10 @@ export type Priced = {
 // el carrito cobrara el precio entero.
 export function priceFor(product: Product, liveRules: DiscountRule[]): Priced {
   const base = product.price;
-  const { precio: price, pct } = vitrina(product, liveRules);
+  const { precio: price, pct, especial } = vitrina(product, liveRules);
 
   if (price < base) {
-    return { price, oldPrice: product.oldPrice ?? base, discounted: true, pct };
+    return { price, oldPrice: product.oldPrice ?? base, discounted: true, pct, especial };
   }
   return { price: base, oldPrice: product.oldPrice, discounted: false };
 }
@@ -234,9 +235,12 @@ export function withDiscount(product: Product, liveRules: DiscountRule[]): Produ
     oldPrice: p.oldPrice,
     onSale: true,
     ...(p.pct ? { descuentoPct: p.pct } : {}),
+    ...(p.especial ? { precioEspecial: true } : {}),
     // El lema solo mientras la campaña esté vigente (la misma condición
-    // que su banner): pasado el domingo, la cinta no dice "Black Friday".
-    ...(campana?.vigente(liveRules) ? { lemaCampana: campana.lema } : {}),
+    // que su banner): pasado el último día, la cinta no lo dice.
+    ...(campana?.vigente(liveRules)
+      ? { lemaCampana: campana.lema, colorCampana: campana.colorCinta }
+      : {}),
   };
 }
 

@@ -7,14 +7,16 @@ import CintaOferta from "@/components/promo/CintaOferta";
 export default function ProductGallery({
   images,
   name,
-  descuentoPct,
+  etiqueta,
   lemaCampana,
+  colorCampana,
 }: {
   images: string[];
   name: string;
   // La misma cinta de la tarjeta, sobre la foto grande.
-  descuentoPct?: number;
+  etiqueta?: string;
   lemaCampana?: string;
+  colorCampana?: string;
 }) {
   const gallery = images.filter(Boolean);
   const [active, setActive] = useState(0);
@@ -64,7 +66,9 @@ export default function ProductGallery({
           alt={name}
           className="w-full h-auto object-contain"
         />
-        {descuentoPct ? <CintaOferta pct={descuentoPct} lema={lemaCampana} /> : null}
+        {etiqueta ? (
+          <CintaOferta etiqueta={etiqueta} lema={lemaCampana} color={colorCampana} />
+        ) : null}
       </div>
     </div>
   );

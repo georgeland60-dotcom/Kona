@@ -41,6 +41,11 @@ export type Product = {
   // vigente ("Black Friday"), para la cinta de la tarjeta.
   descuentoPct?: number;
   lemaCampana?: string;
+  // La regla que gana deja la prenda a un precio final ("blazers a
+  // S/ 99"): la cinta dice "Special price" en vez de un %.
+  precioEspecial?: boolean;
+  // Color de la cinta de la campaña vigente (el de su arte).
+  colorCampana?: string;
   id: string;
   slug: string; // para la URL del producto, ej: "vestido-lino-beige"
   name: string;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { etiquetaOferta } from "@/lib/oferta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProducts, getProductBySlug } from "@/lib/store-data";
@@ -108,14 +109,14 @@ export default async function ProductPage({
       {/* Lo primero al entrar: el descuento que tiene ESTA prenda, con su
           campana. Sale de la regla que se le aplica, igual que la cinta
           de la foto, así que en una prenda sin descuento no aparece. */}
-      {product.descuentoPct ? (
+      {etiquetaOferta(product) ? (
         <CintaDescuento
           titulo={
             product.lemaCampana
-              ? `${product.lemaCampana} · descuento especial`
+              ? `${product.lemaCampana} · ${product.precioEspecial ? "precio especial" : "descuento especial"}`
               : "Descuento activo"
           }
-          etiqueta={`${product.descuentoPct}% OFF`}
+          etiqueta={etiquetaOferta(product)!}
           categoria="esta prenda"
         />
       ) : null}
@@ -123,8 +124,9 @@ export default async function ProductPage({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* Galería de fotos */}
         <ProductGallery
-          descuentoPct={product.descuentoPct}
+          etiqueta={etiquetaOferta(product)}
           lemaCampana={product.lemaCampana}
+          colorCampana={product.colorCampana}
           images={
             product.images && product.images.length > 0
               ? product.images

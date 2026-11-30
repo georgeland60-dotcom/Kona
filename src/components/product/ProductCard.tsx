@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { useCart } from "@/components/cart/CartContext";
 import QuickView from "@/components/product/QuickView";
 import CintaOferta from "@/components/promo/CintaOferta";
+import { etiquetaOferta } from "@/lib/oferta";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { add } = useCart();
@@ -31,9 +32,14 @@ export default function ProductCard({ product }: { product: Product }) {
             </div>
           )}
         </Link>
-        {product.descuentoPct ? (
-          // Con una regla vigente, la cinta dice el % de verdad.
-          <CintaOferta pct={product.descuentoPct} lema={product.lemaCampana} />
+        {etiquetaOferta(product) ? (
+          // Con una regla vigente, la cinta dice el % de verdad (o
+          // "Special price" si es un precio final).
+          <CintaOferta
+            etiqueta={etiquetaOferta(product)!}
+            lema={product.lemaCampana}
+            color={product.colorCampana}
+          />
         ) : (
           product.onSale && (
             <span className="absolute top-3 left-3 bg-accent text-white text-xs px-2 py-1 rounded-full">
