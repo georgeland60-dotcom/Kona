@@ -51,20 +51,19 @@ function esDirecto(r: DiscountRule): boolean {
   return (r.tipo ?? "simple") === "simple" && r.kind === "percent";
 }
 
-// Un precio final ("blazers a S/ 99") sobre una parte de la tienda.
-function esPrecioEspecial(r: DiscountRule): boolean {
-  return (r.tipo ?? "simple") === "simple" && r.kind === "precio_fijo" && !esDeTodaLaTienda(r);
-}
-
-// Historial: Black Friday 2026 (27-29 nov) fue 50% en toda la web y 35%
-// en blazers y ropa de baño entera, con cinta azul (#31385f).
+// Historial:
+//  - Black Friday 2026 (27-29 nov): 50% en toda la web y 35% en blazers y
+//    ropa de baño entera, cinta azul (#31385f).
+//  - Cyber Week 2026 (30 nov - 6 dic): 50% en toda la web, blazers a S/ 99
+//    y Bali entera a S/ 199, cinta magenta. Se apagó el 6 dic.
 export const campana: Campana | null = {
-  nombre: "Cyber Week 2026",
-  lema: "Cyber Week",
-  // El magenta de la cinta del arte (muestreado de la imagen).
+  nombre: "30% OFF en toda la web",
+  // La cinta de cada producto: "EN TODA LA WEB ♡ 30% OFF ♡ EN TODA LA WEB".
+  lema: "En toda la web",
+  // El magenta de la cinta del arte (el mismo diseño de Cyber Week).
   colorCinta: "#ae005f",
-  // Primero lo que sale en las fotos del banner, luego los blazers y la
-  // ropa de baño entera (los dos "special price"), y después todo lo demás.
+  // Primero las tres prendas de las fotos del banner; después todo lo
+  // demás en su orden de siempre.
   orden: [
     {
       slugs: [
@@ -73,35 +72,26 @@ export const campana: Campana | null = {
         "blazer-celeste", // foto 3
       ],
     },
-    { categorias: ["blazers"] },
-    {
-      slugs: [
-        "ropa-de-bano-bali-azul",
-        "ropa-de-bano-bali-negra",
-        "ropa-de-bano-bali-verde",
-        "ropa-de-bano-bali-roja",
-      ],
-    },
   ],
+  // Los banners de Cyber Week sin "Cyber" y con 30% OFF (pedido de la
+  // dueña, 6 dic 2026): mismas fotos, fondo y cinta.
   escritorio: {
-    src: "/campanas/cyber-week-escritorio.webp",
+    src: "/campanas/30off-escritorio.webp",
     ancho: 1920,
     alto: 940,
   },
   celular: {
-    src: "/campanas/cyber-week-celular.webp",
+    src: "/campanas/30off-celular.webp",
     ancho: 1080,
     alto: 1350,
   },
-  alt:
-    "Cyber Week en Kona: hasta 50% de descuento en toda la web, " +
-    "blazers a S/ 99 y ropa de baño entera a S/ 199. Comprar ahora.",
+  alt: "Kona: 30% de descuento en toda la web. Comprar ahora.",
   href: "/tienda",
-  // El arte promete el 50% en toda la web y los precios especiales, así
-  // que exige las dos cosas. En cuanto las reglas vencen, se apaga solo.
+  // El arte dice 30% en toda la web: se enciende con una regla de
+  // exactamente ese % para toda la tienda (si un día hay un 50%, este
+  // banner no debe anunciar 30%). En cuanto se pausa, se apaga solo.
   vigente: (reglas) =>
-    reglas.some((r) => esDirecto(r) && esDeTodaLaTienda(r) && r.value >= 50) &&
-    reglas.some(esPrecioEspecial),
+    reglas.some((r) => esDirecto(r) && esDeTodaLaTienda(r) && r.value === 30),
 };
 
 // Ordena una lista según la campaña: estable (dentro de un grupo de
