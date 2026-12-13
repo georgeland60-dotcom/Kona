@@ -30,5 +30,5 @@ filtros=${filtros%;}
 
 ffmpeg -y -loglevel error "${entradas[@]}" -filter_complex "$filtros" -map "[$prev]" \
   -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart \
-  E-reel_navidad_1080x1920.mp4
-echo "✓ E-reel_navidad_1080x1920.mp4"
+  8-reel_navidad_1080x1920.mp4
+echo "✓ 8-reel_navidad_1080x1920.mp4"

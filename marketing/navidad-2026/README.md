@@ -1,142 +1,120 @@
 # Navidad 2026 — artes y textos
 
-**Promo:** la 2da prenda al 50%, en toda la web, del 14 al 24 de diciembre.
-**Idea:** *una para ti, otra para regalar.* Hace subir el ticket (dos prendas
-por pedido), saca stock y cuenta una historia de Navidad sin fingir nieve:
-en Lima, diciembre es verano.
+Cuatro campañas del 14 al 31 de diciembre. La propuesta completa, con las
+cuentas de cada descuento, está en el PDF que se le entregó a la dueña. No
+está en el repositorio porque el repo es público.
 
-> Antes de publicar, ver la lista del final ("Antes de salir").
+| # | Campaña | Fechas | Mecánica |
+|---|---|---|---|
+| 1 | **Regalos que suman** | 14–24 dic | Lleva 2 prendas: 10%. Lleva 3 o más: 15%. Toda la tienda menos el Dril. |
+| 2 | **Pantalones Dril a S/ 89** | 14–31 dic | Todos los Dril (Sami, Luna, Killa, Yuri) de S/ 109 a S/ 89. No se suma a la 1. |
+| 3 | **Envío gratis y "llega antes de Navidad"** | 14–24 dic (empuje 20–22) | Envío gratis en Lima desde S/ 199. Último llamado con la fecha límite del courier. |
+| 4 | **Año Nuevo: amarillo y blanco** | 26–31 dic | Prendas amarillas y blancas, envío gratis en Lima desde S/ 149. Sin descuento. |
+
+> Reemplaza la "2da prenda al 50%" de la primera versión, que dejaba muy
+> poca ganancia.
 
 ---
 
 ## 1. Las piezas (`artes/`)
 
-| Archivo | Formato | Dónde va | Para qué |
-|---|---|---|---|
-| `A-regalar_feed_1080x1350.png` | 4:5 | Anuncio Meta: feed de Instagram y Facebook | **Anuncio A** de la prueba: la emoción del regalo |
-| `A-regalar_story_1080x1920.png` | 9:16 | Anuncio Meta: Stories y Reels · estado de WhatsApp | Misma idea, vertical |
-| `B-oferta_feed_1080x1350.png` | 4:5 | Anuncio Meta: feed | **Anuncio B**: la oferta directa, con la línea de los banners de la web |
-| `B-oferta_story_1080x1920.png` | 9:16 | Anuncio Meta: Stories y Reels | Misma idea, vertical |
-| `C-verano_feed_1080x1350.png` | 4:5 | Anuncio Meta: feed | **Anuncio C**: "Navidad en verano", foto a pantalla completa |
-| `C-verano_story_1080x1920.png` | 9:16 | Anuncio Meta: Stories y Reels | Misma idea, vertical |
-| `D-carrusel_01…08_1080x1080.png` | 1:1 | Post orgánico de Instagram/Facebook · anuncio de carrusel | Portada, 6 prendas con precio y cierre |
-| `E-reel_navidad_1080x1920.mp4` | 9:16, 14 s, sin audio | Reel de Instagram · TikTok · anuncio en Reels | Ponerle un audio de tendencia **desde la app** |
-| `reel/cuadro_1…6.png` | 9:16 | Historias sueltas | Los cuadros del reel, por si se quieren subir uno por uno |
-
-**En la prueba de S/ 200:** un solo conjunto de anuncios con los tres
-anuncios A, B y C. Cada uno lleva su versión feed y su versión story
-(en Meta: "Personalizar el contenido por ubicación"). Meta reparte solo hacia
-el que vende más, y al final sabemos qué mensaje funciona mejor.
+| Archivo | Formato | Dónde va |
+|---|---|---|
+| `1-regalos_feed` / `_story` | 4:5 / 9:16 | **Anuncio A** de Meta · post · estado de WhatsApp |
+| `2-collage_feed` / `_story` | 4:5 / 9:16 | Post, historia y banner de la web |
+| `3-verano_feed` / `_story` | 4:5 / 9:16 | **Anuncio C** de Meta ("Navidad en verano") |
+| `4-dril_feed` / `_story` | 4:5 / 9:16 | **Anuncio B** de Meta · post · historia |
+| `5-envio-gratis_story` | 9:16 | Historia y estado (14–24 dic) |
+| `5-llega-antes_story` | 9:16 | Último llamado (20–22 dic). **La fecha (22 dic) hay que confirmarla con el courier** |
+| `6-anio-nuevo_feed` / `_story` | 4:5 / 9:16 | Post, historia y anuncio (26–31 dic) |
+| `7-carrusel_01…08` | 1:1 | Carrusel de Instagram/Facebook o anuncio de carrusel: portada, 6 prendas con precio y cierre |
+| `8-reel_navidad_1080x1920.mp4` | 9:16, 14 s, sin audio | Reel e historia de TikTok. El audio de tendencia se elige **en la app** |
+| `reel/cuadro_1…6` | 9:16 | Los cuadros del reel, para subirlos sueltos |
 
 ---
 
-## 2. Textos para los anuncios de Meta
+## 2. Anuncios de Meta (prueba de S/ 200, 15–24 dic)
 
-Todos llevan el botón **Comprar** y el enlace con su etiqueta, para saber
-desde qué anuncio entró cada venta:
+Un conjunto de anuncios con objetivo Ventas y tres anuncios, cada uno con su
+versión feed y su versión story ("Personalizar el contenido por ubicación").
+Botón **Comprar**. Cada enlace lleva su etiqueta:
 
-`https://konamoda.pe/?utm_source=meta&utm_medium=paid&utm_campaign=navidad2026&utm_content=<a-regalar | b-oferta | c-verano>`
+`https://konamoda.pe/?utm_source=meta&utm_medium=paid&utm_campaign=navidad2026&utm_content=<a-regalos | b-dril | c-verano>`
 
-### Anuncio A — Una para ti, otra para regalar
-- **Texto principal:** Este año regala algo que de verdad se va a poner 💝 La 2da prenda al 50% en toda la web: una para ti, otra para regalar. Solo del 14 al 24 de diciembre.
-- **Título:** La 2da prenda al 50% 🎁
-- **Descripción:** Envíos a Lima y provincia
+**A — Regalos que suman**
+- Texto: Este año regala algo que de verdad se va a poner 💝 Lleva 2 prendas y ahorra 10%, lleva 3 y ahorra 15%. Una para ti, otra para regalar. Del 14 al 24 de diciembre.
+- Título: Lleva 2: 10% · Lleva 3: 15%
+- Descripción: Envío gratis en Lima desde S/ 199
 
-### Anuncio B — La oferta
-- **Texto principal:** 🎄 Navidad Kona: llévate dos y la segunda va al 50%. Vestidos, shorts, cárdigans y más para las fiestas. Del 14 al 24 de diciembre en konamoda.pe ✨
-- **Título:** 2da prenda al 50% · Navidad
-- **Descripción:** Paga con tarjeta, Yape o Plin
+**B — Pantalones Dril a S/ 89**
+- Texto: Tu rojo navideño 🎄 Pantalones Dril stretch de tiro alto a S/ 89 (antes S/ 109). Rojo, azul, blanco, negro y camel, tallas 28 a 34. Hasta el 31 de diciembre.
+- Título: Pantalones Dril a S/ 89
+- Descripción: Tallas 28 a 34
 
-### Anuncio C — Navidad en verano
-- **Texto principal:** En Lima la Navidad es en verano ☀️ Looks frescos para la cena, el almuerzo del 25 y el intercambio. La 2da prenda al 50% hasta el 24 de diciembre.
-- **Título:** Navidad en verano ☀️
-- **Descripción:** La 2da prenda al 50%
+**C — Navidad en verano**
+- Texto: En Lima la Navidad es en verano ☀️ Looks frescos para la cena, el almuerzo del 25 y el intercambio. Lleva 2 prendas y ahorra 10%, lleva 3 y ahorra 15%, hasta el 24 de diciembre.
+- Título: Navidad en verano ☀️
+- Descripción: Lleva 2: 10% · Lleva 3: 15%
 
 > **Regla de Meta:** el texto no puede dar por hecho cómo es la persona
-> ("¿eres talla grande?", "¿te sientes insegura?"). Eso rechaza el anuncio.
-> Las fotos ya muestran a mujeres reales; el texto habla de la Navidad y de
-> la oferta.
+> ("¿eres talla grande?"): el anuncio se rechaza. Las fotos ya muestran
+> mujeres reales; el texto habla de la Navidad y de la oferta.
 
 ---
 
-## 3. Textos para redes (orgánico)
+## 3. Redes (orgánico)
 
-### Instagram — carrusel (post)
-> Ideas para regalar… y regalarte 🎁✨
->
-> Esta Navidad la 2da prenda va al 50% en toda la web. Desliza, elige tus
-> favoritas y arma tu combo: una para ti, otra para quien quieras.
->
-> 🗓 Del 14 al 24 de diciembre
-> 🛍 konamoda.pe (link en la bio)
-> 💳 Tarjeta, Yape o Plin · Envíos a Lima y provincia
->
+**Instagram · carrusel (14 dic)**
+> Ideas para regalar… y regalarte 🎁✨ Arma tu combo: 2 prendas 10% off, 3 o más 15% off. Hasta el 24 de diciembre en konamoda.pe (link en la bio).
+> 💳 Tarjeta, Yape o Plin · 🚚 Envío gratis en Lima desde S/ 199
 > #KonaModa #ModaFemenina #ModaPeruana #NavidadEnLima #RegalosDeNavidad #OutfitNavideño
 
-### Instagram — historias (secuencia de 3)
-1. `A-regalar_story` + sticker de **enlace** a konamoda.pe ("Ver la promo").
-2. `B-oferta_story` + sticker de **cuenta regresiva** "Termina la promo · 24 dic".
-3. `C-verano_story` + sticker de **encuesta**: "¿Cena del 24 o almuerzo del 25? 🎄☀️".
+**Historias**
+- 14 dic: `1-regalos_story` + enlace · `5-envio-gratis_story`.
+- 16–19 dic: una prenda del carrusel por día + enlace. `4-dril_story` con la encuesta "¿Rojo o negro para la cena?".
+- 20–22 dic: `5-llega-antes_story` + cuenta regresiva.
+- 26–31 dic: `6-anio-nuevo_story` + encuesta "¿Amarillo o blanco?".
 
-Todos los días de la promo, una historia con una prenda del carrusel
-(`D-carrusel_02…07`) y el sticker de enlace.
+**Reel / TikTok (15 dic)**
+- Instagram: ¿Ya tienes tu look para Navidad? 🎄 Para la cena, el almuerzo del 25, el intercambio… y para ti. Lleva 2 y ahorra 10%, lleva 3 y ahorra 15% en konamoda.pe ✨ #KonaModa #NavidadEnLima #OutfitNavideño
+- TikTok: POV: ya tienes tu look para cada plan de Navidad 🎄☀️ Lleva 2 y ahorra 10%, lleva 3 y ahorra 15% en konamoda.pe #navidad #outfitnavideño #lima #modaperuana #konamoda
 
-### Reel de Instagram / TikTok (`E-reel_navidad_1080x1920.mp4`)
-- **Audio:** uno navideño o de tendencia elegido en la app (no pegar música
-  al archivo: puede silenciarse por derechos).
-- **Texto Instagram:** ¿Ya tienes tu look para Navidad? 🎄 Para la cena, el almuerzo del 25, el intercambio… y para ti. La 2da prenda al 50% hasta el 24 de diciembre en konamoda.pe ✨ #KonaModa #NavidadEnLima #OutfitNavideño #ModaPeruana
-- **Texto TikTok:** POV: ya tienes tu look para cada plan de Navidad 🎄☀️ 2da prenda al 50% en konamoda.pe hasta el 24/12 #navidad #outfitnavideño #lima #modaperuana #konamoda
+**Facebook**
+> 🎄 Navidad Kona: lleva 2 prendas y ahorra 10%, lleva 3 y ahorra 15%. Una para ti, otra para regalar 💝 Del 14 al 24 de diciembre en konamoda.pe. Envío gratis en Lima desde S/ 199.
 
-### Facebook (post)
-> 🎄 Navidad Kona: la 2da prenda al 50% en toda la web.
-> Una para ti, otra para regalar 💝 Del 14 al 24 de diciembre en konamoda.pe.
-> Pagas con tarjeta, Yape o Plin, y enviamos a Lima y provincia.
+**Año Nuevo (26 dic)**
+> Amarillo para la suerte, blanco para la paz ✨ Arma tu cábala de Año Nuevo con Kona: Cárdigan Cloud amarillo, Shorts Holiday vainilla y Pantalón Dril blanco a S/ 89. Envío gratis en Lima desde S/ 149, del 26 al 31 de diciembre.
 
-(Con el carrusel `D-carrusel_*` o con `A-regalar_feed`.)
-
-### WhatsApp
-- **Estado:** `A-regalar_story`, y al día siguiente `B-oferta_story`.
-- **Mensaje a clientas (difusión):**
-  > ¡Hola! 🎄 Esta Navidad en Kona la **2da prenda va al 50%** en toda la web,
-  > del 14 al 24 de diciembre. Ideal para regalar (y regalarte 💝).
-  > Míralo aquí: konamoda.pe
-  > Si pides hasta el **[fecha por confirmar]**, te llega antes de Navidad en Lima 🚚
+**WhatsApp**
+- 14 dic: ¡Hola! 🎄 Esta Navidad en Kona: lleva 2 prendas y ahorra 10%, lleva 3 y ahorra 15%. Y envío gratis en Lima desde S/ 199. Hasta el 24 de diciembre: konamoda.pe
+- 20 dic: ¡Hola! 🎁 Último llamado: si pides hasta el **[fecha]** te llega antes de Navidad en Lima. konamoda.pe
+- Dril: ¡Hola! Los Pantalones Dril están a S/ 89 (antes S/ 109) hasta el 31 de diciembre. Stretch, tiro alto, tallas 28 a 34: konamoda.pe
 
 ---
 
 ## 4. Antes de salir
 
-- [ ] **Encender la promo en la tienda** (por el bot): *"pon la segunda al
-      50% en toda la tienda del 14 al 24 de diciembre"*. El 30% de ahora
-      tiene que **terminar ese día**: las dos juntas no se suman.
-- [ ] **Banner de la web con la misma promo**, para que quien entra desde
-      el anuncio vea lo mismo que vio en el anuncio (se arma con estas artes,
-      en `public/campanas/` y `src/data/campana.ts`).
-- [ ] **Stock:** las prendas de las artes tienen stock según el corte del
-      1 nov, que es anterior a Black Friday y Cyber Week. Confirmar que sigan
-      disponibles: Vestido Dreams Verde, Dress Pams Verde, Shorts Holiday
-      Fucsia, Chaleco Lazos, Cárdigan Cloud Amarillo y Palazzo Baggy.
-- [ ] **Precios del carrusel** (S/ 145, 115, 129, 139, 119, 159): confirmar
-      que sigan siendo los de la tienda.
-- [ ] **Fecha límite de entrega** antes del 24 en Lima (para la difusión de
-      WhatsApp y una historia).
-- [ ] La cuenta de Meta lista para medir las compras (Pixel + Conversions
-      API), antes de gastar los S/ 200.
+- [ ] Apagar el 30% en toda la web antes del 14.
+- [ ] Encender las promociones (por el bot):
+  - "Si llevan 2 prendas, 10% de descuento; si llevan 3 o más, 15%, en toda la tienda menos los pantalones dril, del 14 al 24 de diciembre"
+  - "Todos los pantalones dril a 89 soles hasta el 31 de diciembre"
+  - "Envío gratis en Lima por compras desde 199 soles, del 14 al 24 de diciembre"
+- [ ] Banner de la web con Regalos que suman (`public/campanas/` + `src/data/campana.ts`).
+- [ ] Confirmar stock y colores del Dril, y precios del carrusel (S/ 145, 115, 129, 139, 119, 159).
+- [ ] Fecha límite del courier para entregar antes de Navidad (arte `5-llega-antes`).
+- [ ] Pixel y medición de ventas listos antes de gastar en Meta.
 
 ---
 
 ## 5. Cambiar algo y volver a generar
 
-Textos, fechas, fotos y precios están arriba de todo en
-`fuente/generar.cjs`. Después de cambiarlos:
+Fechas, precios, textos y fotos están arriba de todo en `fuente/generar.cjs`.
 
 ```bash
 node marketing/navidad-2026/fuente/generar.cjs
 bash marketing/navidad-2026/fuente/armar-reel.sh
 ```
 
-Nota sobre las fotos: casi todas las de la web miden 481 × 615 px, por eso
-las artes las usan en arcos y collages y no a pantalla completa (se verían
-borrosas). Las del Chaleco Lazos y el Palazzo Baggy sí son grandes. Para la
-próxima campaña conviene guardar las fotos **originales** del celular o la
-cámara.
+Casi todas las fotos de la web miden 481 × 615 px, por eso las artes las usan
+en arcos y collages y no a pantalla completa. Para la próxima campaña conviene
+guardar las fotos **originales** del celular o la cámara.
