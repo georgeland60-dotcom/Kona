@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { isLoggedIn } from "@/lib/auth";
+import { destinoSeguro, isLoggedIn } from "@/lib/auth";
 import { loginAction } from "@/app/admin/actions";
 
 export const metadata = { title: "Entrar · Panel Kona" };
@@ -7,12 +7,13 @@ export const metadata = { title: "Entrar · Panel Kona" };
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; siguiente?: string }>;
 }) {
-  // Si ya está logueada, directo al panel.
-  if (await isLoggedIn()) redirect("/admin");
+  const { error, siguiente } = await searchParams;
+  const destino = destinoSeguro(siguiente);
 
-  const { error } = await searchParams;
+  // Si ya está logueada, directo al panel (o a donde iba).
+  if (await isLoggedIn()) redirect(destino);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-soft px-4">
@@ -46,6 +47,7 @@ export default async function LoginPage({
         ) : null}
 
         <form action={loginAction} className="space-y-4">
+          <input type="hidden" name="siguiente" value={destino} />
           <div>
             <label htmlFor="password" className="block text-sm mb-1.5">
               Contraseña

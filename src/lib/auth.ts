@@ -86,3 +86,11 @@ export async function isLoggedIn(): Promise<boolean> {
   const jar = await cookies();
   return isValidToken(jar.get(COOKIE_NAME)?.value);
 }
+
+// Adónde volver después de entrar (por ejemplo, a la pantalla de
+// "Permitir" de Arranca). Solo rutas del propio panel: nunca otra web.
+export function destinoSeguro(v: unknown): string {
+  const d = typeof v === "string" ? v : "";
+  if (!/^\/admin(\/|\?|$)/.test(d) || d.includes("\\")) return "/admin";
+  return d;
+}

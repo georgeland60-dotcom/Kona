@@ -13,6 +13,7 @@ const links = [
   { href: "/admin/descuentos", label: "Descuentos" },
   { href: "/admin/pagos", label: "Cómo te pagan" },
   { href: "/admin/datos", label: "Datos / Historial" },
+  { href: "/admin/arranca", label: "Arranca" },
 ];
 
 export default function Sidebar() {

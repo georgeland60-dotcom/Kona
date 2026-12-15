@@ -97,6 +97,14 @@ Lo que falta, para que nadie lo dé por hecho. Detalle en MIGRACION.md §7.
    (Production; para cambiarlo, editar esa variable y redesplegar).
    Títulos como imagen en `public/correo/` (Gmail no carga letras).
 
+12. **Arranca (gerente comercial con IA)** (15 dic 2026): la dueña
+   conecta la tienda desde Arranca con "Conectar" → `/admin/conectar`
+   → "Permitir". Arranca recibe una llave de SOLO lectura para
+   `/api/arranca/ventas` (fecha, monto, estado, método y prendas; sin
+   datos de las clientas). Se ve y se quita en `/admin/arranca`.
+   Código en `src/lib/arranca.ts`. Solo devuelve el código a las
+   direcciones de Arranca de esa lista.
+
 ## Reglas que no se negocian
 
 - **El repositorio es PÚBLICO.** Ninguna clave, token ni contraseña en
